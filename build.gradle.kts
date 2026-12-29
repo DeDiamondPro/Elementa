@@ -13,7 +13,7 @@ plugins {
 }
 
 group = "gg.essential"
-version = "DIAMOND-14"
+version = "DIAMOND-16"
 
 kotlin.jvmToolchain {
     (this as JavaToolchainSpec).languageVersion.set(JavaLanguageVersion.of(8))
@@ -47,9 +47,10 @@ dependencies {
 }
 
 tasks.processResources {
-    inputs.property("project.version", project.version)
+    val version = project.version
+    inputs.property("project.version", version)
     filesMatching("fabric.mod.json") {
-        expand("version" to project.version)
+        expand("version" to version)
     }
 }
 
